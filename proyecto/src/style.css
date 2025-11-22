@@ -1,0 +1,988 @@
+/* ===== GAME OF THRONES THEME - ESTILOS GLOBALES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --stark-gray: #666666;
+    --lannister-gold: #D4AF37;
+    --targaryen-red: #8B0000;
+    --baratheon-yellow: #FFD700;
+    --greyjoy-blue: #000080;
+    --tyrell-green: #008000;
+    --martell-orange: #FF8C00;
+    --night-watch: #0f0f0f;
+    --westeros-blue: #1a2a44;
+    --iron-throne: #2c2c2c;
+    --text-light: #ffffff;
+    --text-dim: #b8b8b8;
+    --fire-red: #ff4500;
+    --ice-blue: #87ceeb;
+}
+
+body {
+    background: linear-gradient(135deg, var(--night-watch) 0%, var(--westeros-blue) 50%, var(--iron-throne) 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 15px;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--text-light);
+    position: relative;
+    overflow-x: hidden;
+    font-size: 14px;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, var(--fire-red) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--ice-blue) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--lannister-gold) 0%, transparent 30%);
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#app {
+    max-width: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* ===== ANIMACIONES GLOBALES ===== */
+@keyframes swordSwing {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes firePulse {
+    0%, 100% { transform: scale(1); opacity: 0.1; }
+    50% { transform: scale(1.2); opacity: 0.2; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes textGlow {
+    0%, 100% { text-shadow: 0 0 5px var(--lannister-gold), 0 0 10px var(--lannister-gold); }
+    50% { text-shadow: 0 0 10px var(--fire-red), 0 0 20px var(--fire-red); }
+}
+
+/* ===== COMPONENTES DE CARGA ===== */
+.game-of-thrones-loading {
+    text-align: center;
+    padding: 60px 15px;
+    color: var(--lannister-gold);
+}
+
+.throne-spinner {
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--lannister-gold);
+    border-top: 3px solid var(--fire-red);
+    border-bottom: 3px solid var(--ice-blue);
+    border-radius: 50%;
+    animation: swordSwing 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+/* ===== HEADERS Y TÍTULOS ===== */
+.got-header {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(31, 31, 31, 0.95);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--lannister-gold);
+    border-radius: 15px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+}
+
+.got-title {
+    font-size: 1.8em;
+    color: var(--lannister-gold);
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+    margin-bottom: 10px;
+    animation: textGlow 3s ease-in-out infinite;
+    line-height: 1.2;
+    font-family: 'Cinzel', 'Georgia', serif;
+}
+
+.got-subtitle {
+    font-size: 1em;
+    opacity: 0.9;
+    margin-bottom: 15px;
+    color: var(--text-dim);
+    line-height: 1.4;
+}
+
+/* ===== BOTONES ===== */
+.got-button {
+    position: relative;
+    padding: 12px 20px;
+    background: linear-gradient(45deg, var(--targaryen-red), var(--lannister-gold));
+    color: var(--night-watch);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-weight: bold;
+    font-size: 0.95em;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    margin: 4px;
+    box-shadow: 0 3px 10px rgba(139, 0, 0, 0.3);
+    width: 100%;
+    max-width: 300px;
+}
+
+.got-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139, 0, 0, 0.4);
+}
+
+.got-button:active {
+    transform: translateY(0px);
+}
+
+.primary-btn {
+    background: linear-gradient(45deg, var(--targaryen-red), var(--fire-red)) !important;
+    color: white !important;
+}
+
+.danger-btn {
+    background: linear-gradient(45deg, var(--greyjoy-blue), #4a6baf) !important;
+    color: white !important;
+}
+
+.secondary-btn {
+    background: linear-gradient(45deg, var(--lannister-gold), #ffea80) !important;
+    color: var(--night-watch) !important;
+}
+
+/* ===== FORMULARIOS ===== */
+.got-form-container {
+    background: rgba(31, 31, 31, 0.95);
+    backdrop-filter: blur(15px);
+    border: 2px solid var(--lannister-gold);
+    border-radius: 15px;
+    padding: 25px 20px;
+    max-width: 100%;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.got-form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--targaryen-red), var(--lannister-gold), var(--fire-red), var(--ice-blue));
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.got-input {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(15, 15, 15, 0.9);
+    border: 2px solid var(--lannister-gold);
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    font-family: 'Georgia', serif;
+    transition: all 0.3s ease;
+}
+
+.got-input:focus {
+    outline: none;
+    border-color: var(--fire-red);
+    box-shadow: 0 0 12px rgba(255, 69, 0, 0.3);
+    background: rgba(15, 15, 15, 0.95);
+}
+
+.got-label {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    color: var(--text-dim);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    background: var(--night-watch);
+    padding: 0 5px;
+    font-size: 0.9em;
+}
+
+.got-input:focus + .got-label,
+.got-input:not(:placeholder-shown) + .got-label {
+    top: -8px;
+    left: 8px;
+    font-size: 0.75em;
+    color: var(--lannister-gold);
+}
+
+.got-select {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(15, 15, 15, 0.9);
+    border: 2px solid var(--lannister-gold);
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    font-family: 'Georgia', serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* ===== TARJETAS DE PERSONAJES ===== */
+.got-grid-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 15px 0;
+}
+
+.got-character-card {
+    background: rgba(31, 31, 31, 0.95);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--lannister-gold);
+    border-radius: 15px;
+    padding: 20px 15px;
+    color: white;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.got-character-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--targaryen-red), var(--lannister-gold), var(--fire-red));
+}
+
+.got-character-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+    border-color: var(--fire-red);
+}
+
+.character-image-container {
+    position: relative;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.character-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--lannister-gold);
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+.family-indicator {
+    position: absolute;
+    bottom: 8px;
+    right: calc(50% - 50px);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--night-watch);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.character-name {
+    margin: 0 0 15px 0;
+    color: var(--lannister-gold);
+    text-align: center;
+    font-size: 1.2em;
+    text-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
+    line-height: 1.3;
+    font-family: 'Cinzel', 'Georgia', serif;
+}
+
+.character-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.character-tag {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.75em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.family-tag {
+    background: var(--targaryen-red);
+    color: white;
+}
+
+.title-tag {
+    background: var(--lannister-gold);
+    color: var(--night-watch);
+}
+
+.house-tag {
+    background: var(--greyjoy-blue);
+    color: white;
+}
+
+.character-info {
+    font-size: 0.85em;
+    color: var(--text-dim);
+    margin-bottom: 15px;
+}
+
+.character-info p {
+    margin: 8px 0;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    line-height: 1.4;
+}
+
+.character-actions {
+    text-align: center;
+}
+
+/* ===== FILTROS ===== */
+.got-filters {
+    background: rgba(31, 31, 31, 0.95);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--lannister-gold);
+    border-radius: 12px;
+    padding: 20px 15px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.got-filters h3 {
+    margin: 0 0 15px 0;
+    color: var(--lannister-gold);
+    font-size: 1.1em;
+    text-align: center;
+}
+
+.filter-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+}
+
+/* ===== BADGES Y ESTADÍSTICAS ===== */
+.header-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.stat-badge {
+    background: rgba(212, 175, 55, 0.2);
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid var(--lannister-gold);
+    backdrop-filter: blur(10px);
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+/* ===== MENSAJES DE ESTADO ===== */
+.loading-message, .error-message, .success-message {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 1.1em;
+    border-radius: 12px;
+    margin: 15px 0;
+    font-family: 'Georgia', serif;
+    line-height: 1.4;
+}
+
+.loading-message {
+    background: rgba(255, 69, 0, 0.1);
+    border: 2px solid var(--fire-red);
+    color: var(--fire-red);
+}
+
+.error-message {
+    background: rgba(0, 0, 128, 0.1);
+    border: 2px solid var(--greyjoy-blue);
+    color: var(--greyjoy-blue);
+}
+
+.success-message {
+    background: rgba(212, 175, 55, 0.1);
+    border: 2px solid var(--lannister-gold);
+    color: var(--lannister-gold);
+}
+
+/* ===== CONTENEDORES ESPECIALES ===== */
+.game-of-thrones-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px 0;
+}
+
+.throne-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, var(--fire-red) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--ice-blue) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--lannister-gold) 0%, transparent 30%);
+    opacity: 0.1;
+    animation: swordSwing 20s linear infinite;
+}
+
+.register-form, .login-form {
+    background: rgba(31, 31, 31, 0.95);
+    backdrop-filter: blur(15px);
+    border: 2px solid var(--lannister-gold);
+    border-radius: 15px;
+    padding: 25px 20px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    margin: 0 15px;
+}
+
+/* ===== NAVEGACIÓN ===== */
+.got-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.nav-btn {
+    padding: 12px 20px;
+    background: rgba(31, 31, 31, 0.9);
+    border: 2px solid var(--lannister-gold);
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-family: 'Cinzel', 'Georgia', serif;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-size: 0.95em;
+}
+
+.nav-btn:hover {
+    background: var(--lannister-gold);
+    color: var(--night-watch);
+    transform: translateY(-2px);
+}
+
+/* ===== MEDIA QUERIES PARA TABLETS ===== */
+@media (min-width: 768px) {
+    body {
+        padding: 20px;
+        font-size: 16px;
+    }
+    
+    .got-title {
+        font-size: 2.2em;
+    }
+    
+    .got-grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+    
+    .got-button {
+        width: auto;
+        max-width: none;
+    }
+    
+    .filter-controls {
+        flex-direction: row;
+        align-items: center;
+    }
+    
+    .header-stats {
+        flex-direction: row;
+        gap: 15px;
+    }
+    
+    .got-nav {
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .got-form-container {
+        padding: 30px 25px;
+        max-width: 500px;
+    }
+    
+    .character-image {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* ===== MEDIA QUERIES PARA ESCRITORIO ===== */
+@media (min-width: 1024px) {
+    .got-grid-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+    
+    .got-title {
+        font-size: 2.5em;
+    }
+    
+    .character-image {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+/* ===== UTILIDADES ===== */
+.text-center { text-align: center; }
+.text-stark { color: var(--stark-gray); }
+.text-targaryen { color: var(--targaryen-red); }
+.text-lannister { color: var(--lannister-gold); }
+.text-westeros { color: var(--text-dim); }
+
+.mt-20 { margin-top: 20px; }
+.mb-20 { margin-bottom: 20px; }
+.p-20 { padding: 20px; }
+
+/* ===== MEJORAS PARA TOCÁND ===== */
+@media (max-width: 768px) {
+    .got-button {
+        min-height: 44px;
+    }
+    
+    .got-input, .got-select {
+        min-height: 44px;
+    }
+    
+    .character-tag {
+        min-height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--night-watch);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--targaryen-red), var(--lannister-gold));
+    border-radius: 4px;
+}
+
+/* Prevenir selección de texto en botones */
+.got-button, .nav-btn {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* Mejorar rendimiento en móvil */
+.got-character-card, .got-button, .got-input {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* ===== GAME OF THRONES COMPONENT STYLES ===== */
+
+/* Header principal */
+.got-header {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(31, 31, 31, 0.95);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--lannister-gold);
+    border-radius: 15px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+}
+
+.got-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--targaryen-red), var(--lannister-gold), var(--fire-red));
+}
+
+.got-title {
+    font-size: 1.8em;
+    color: var(--lannister-gold);
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+    margin-bottom: 10px;
+    animation: textGlow 3s ease-in-out infinite;
+    line-height: 1.2;
+    font-family: 'Cinzel', 'Georgia', serif;
+}
+
+.got-subtitle {
+    font-size: 1em;
+    opacity: 0.9;
+    margin-bottom: 15px;
+    color: var(--text-dim);
+    line-height: 1.4;
+}
+
+/* Filtros y controles */
+.got-filters {
+    background: rgba(31, 31, 31, 0.95);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--lannister-gold);
+    border-radius: 12px;
+    padding: 20px 15px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.got-filters h3 {
+    margin: 0 0 15px 0;
+    color: var(--lannister-gold);
+    font-size: 1.1em;
+    text-align: center;
+    font-family: 'Cinzel', 'Georgia', serif;
+}
+
+.filter-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+}
+
+/* Botones específicos del componente */
+.primary-btn {
+    background: linear-gradient(45deg, var(--targaryen-red), var(--fire-red)) !important;
+    color: white !important;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(139, 0, 0, 0.3);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139, 0, 0, 0.4);
+}
+
+.secondary-btn {
+    background: linear-gradient(45deg, var(--lannister-gold), #ffea80) !important;
+    color: var(--night-watch) !important;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
+}
+
+.secondary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Tarjetas de personajes */
+.got-character-card {
+    background: rgba(31, 31, 31, 0.95);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--lannister-gold);
+    border-radius: 15px;
+    padding: 20px 15px;
+    color: white;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.got-character-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--targaryen-red), var(--lannister-gold), var(--fire-red));
+}
+
+.got-character-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+    border-color: var(--fire-red);
+}
+
+/* Contenedor de imagen */
+.character-image-container {
+    position: relative;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.character-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--lannister-gold);
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+.family-indicator {
+    position: absolute;
+    bottom: 10px;
+    right: calc(50% - 60px);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--night-watch);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+}
+
+/* Nombre del personaje */
+.character-name {
+    margin: 0 0 15px 0;
+    color: var(--lannister-gold);
+    text-align: center;
+    font-size: 1.3em;
+    text-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
+    line-height: 1.3;
+    font-family: 'Cinzel', 'Georgia', serif;
+}
+
+/* Etiquetas */
+.character-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.character-tag {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.75em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    font-family: 'Cinzel', 'Georgia', serif;
+}
+
+.family-tag {
+    background: var(--targaryen-red);
+    color: white;
+    box-shadow: 0 2px 5px rgba(139, 0, 0, 0.3);
+}
+
+.title-tag {
+    background: var(--lannister-gold);
+    color: var(--night-watch);
+    box-shadow: 0 2px 5px rgba(212, 175, 55, 0.3);
+}
+
+/* Información del personaje */
+.character-info {
+    font-size: 0.9em;
+    color: var(--text-dim);
+    margin-bottom: 15px;
+}
+
+.character-info p {
+    margin: 8px 0;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    line-height: 1.4;
+}
+
+.character-info strong {
+    color: var(--lannister-gold);
+}
+
+/* Grid container */
+.got-grid-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 15px 0;
+}
+
+/* Utilidades de texto */
+.text-center {
+    text-align: center;
+}
+
+.text-westeros {
+    color: var(--text-dim);
+}
+
+/* Estados de botones */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Animación de carga */
+.throne-animation {
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--lannister-gold);
+    border-top: 3px solid var(--fire-red);
+    border-bottom: 3px solid var(--ice-blue);
+    border-radius: 50%;
+    animation: swordSwing 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+/* Media queries para responsividad */
+@media (min-width: 768px) {
+    .got-title {
+        font-size: 2.2em;
+    }
+    
+    .got-grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+    
+    .filter-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .character-image {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .got-grid-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+    
+    .got-title {
+        font-size: 2.5em;
+    }
+    
+    .character-image {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+/* Mejoras para móviles */
+@media (max-width: 767px) {
+    .got-header {
+        padding: 20px 15px;
+    }
+    
+    .got-title {
+        font-size: 1.5em;
+    }
+    
+    .got-filters {
+        padding: 15px 10px;
+    }
+    
+    .character-tags {
+        gap: 5px;
+    }
+    
+    .character-tag {
+        font-size: 0.7em;
+        padding: 4px 8px;
+    }
+}
+
+/* Efectos hover mejorados */
+.got-character-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.primary-btn, .secondary-btn {
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Scroll suave */
+.got-grid-container {
+    scroll-behavior: smooth;
+}
+
+/* Focus states para accesibilidad */
+.primary-btn:focus,
+.secondary-btn:focus {
+    outline: 2px solid var(--lannister-gold);
+    outline-offset: 2px;
+}
+
+.got-input:focus {
+    outline: 2px solid var(--fire-red);
+    outline-offset: 1px;
+} 
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
